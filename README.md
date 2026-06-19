@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RiftStats
 
-## Getting Started
+Dashboard de estatísticas de League of Legends. Busca de invocador por Riot ID + região e visualização de desempenho (visão geral, histórico, sinergia de dupla, assistente de draft e benchmark contra a média do elo).
 
-First, run the development server:
+O design completo (cores, tipografia, componentes e comportamentos) está documentado no handoff de design e deve ser seguido fielmente durante o desenvolvimento.
+
+## Stack
+
+- [Next.js 14](https://nextjs.org) (App Router) + TypeScript
+- [Tailwind CSS](https://tailwindcss.com)
+- [Recharts](https://recharts.org) (gráficos)
+- [TanStack Query](https://tanstack.com/query) (estado e cache de dados)
+- `clsx` + `tailwind-merge` (utilitários de classe)
+
+## Como rodar
 
 ```bash
+npm install
+cp .env.local.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura de pastas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    layout.tsx
+    page.tsx                        # Home / Busca
+    player/
+      [region]/
+        [riotId]/
+          page.tsx                  # Dashboard do jogador
+          loading.tsx
+  components/
+    home/
+      SearchBar.tsx
+      RegionSelector.tsx
+      RecentSearches.tsx
+    dashboard/
+      PlayerHeader.tsx
+      TabBar.tsx
+      tabs/
+        OverviewTab.tsx
+        HistoryTab.tsx
+        DuoTab.tsx
+        DraftTab.tsx
+        BenchmarkTab.tsx
+    shared/
+      ShareModal.tsx
+      ProgressBar.tsx
+      ChampionIcon.tsx
+      RankBadge.tsx
+  lib/
+    types/
+      index.ts                      # Tipos da Riot API e domínio
+    api/
+      client.ts                     # Camada de dados (mock → backend)
+      mock-data.ts                  # Dados estáticos para desenvolvimento
+    utils/
+      index.ts                      # Helpers: formatKDA, timeAgo, etc.
+  styles/
+    globals.css
+```

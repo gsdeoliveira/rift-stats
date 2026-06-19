@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-condensed {
+  font-family: "Saira Semi Condensed", sans-serif;
+}
+
+body {
+  background: #0a1628;
+  color: #e8e0d0;
+  font-family: "Saira", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #1e3a5f;
+  border-radius: 4px;
+}
